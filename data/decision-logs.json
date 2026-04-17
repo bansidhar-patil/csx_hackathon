@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "id": "dec-nova-backoff",
+      "projectId": "proj-csx-nova",
+      "date": "2026-04-14",
+      "summary": "Adopt exponential backoff for TMS throttling pending architecture review.",
+      "impact": "Reduces duplicate retries; may add latency under stress."
+    },
+    {
+      "id": "dec-customref-owner",
+      "projectId": "proj-csx-nova",
+      "date": "2026-04-12",
+      "summary": "Data steward owns CustomRef__c mapping disputes; devs file defect with correlation payloads only.",
+      "impact": "Clear RACI; fewer conflicting field edits."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "projectId": "proj-csx-nova",
+  "deliverySnapshot": {
+    "burnTrend": "behind_by_5pct",
+    "criticalPath": "MuleSoft backoff + Platform Event hardening"
+  },
+  "risks": [
+    {
+      "id": "risk-tms",
+      "title": "TMS rate limiting causing retry storms",
+      "severity": "high",
+      "rationale": "Spike in PendingSync correlates with TMS 429 responses in last 48h.",
+      "workstream": "Integration"
+    },
+    {
+      "id": "risk-schema",
+      "title": "Package promotion delay blocks sandbox refresh",
+      "severity": "high",
+      "rationale": "Nova-Core 2.8 not in target org; UAT entry criteria at risk.",
+      "workstream": "Platform"
+    },
+    {
+      "id": "risk-dup",
+      "title": "Duplicate mapping analysis on Shipment__c.CustomRef__c",
+      "severity": "medium",
+      "rationale": "Two workstreams produced parallel field-mapping spreadsheets with conflicting keys.",
+      "workstream": "Data"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep-tms",
+      "name": "TMS API quota increase",
+      "owner": "Vendor management",
+      "status": "at_risk",
+      "eta": "2026-04-20"
+    },
+    {
+      "id": "dep-ds",
+      "name": "Data steward sign-off on CustomRef__c",
+      "owner": "Data governance",
+      "status": "waiting",
+      "eta": "2026-04-18"
+    }
+  ],
+  "duplications": [
+    {
+      "id": "dup-1",
+      "title": "Parallel backoff design docs",
+      "teams": ["Integration", "Architecture"],
+      "recommendation": "Consolidate into single architecture decision record; reuse Polaris pattern library."
+    }
+  ],
+  "delays": [
+    {
+      "workstream": "Integration",
+      "daysSlip": 3,
+      "cause": "Unknown backoff behavior under burst traffic"
+    },
+    {
+      "workstream": "UAT",
+      "daysSlip": 2,
+      "cause": "Sandbox refresh dependency"
+    }
+  ],
+  "failurePatterns": [
+    {
+      "id": "fp-idoc",
+      "name": "IDoc timeout without correlation capture",
+      "frequency": "recurring",
+      "mitigation": "Enforce correlation id checklist before escalation (SOP + runbook asset)."
+    }
+  ]
+}

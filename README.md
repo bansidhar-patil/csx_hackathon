@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CSX AI Delivery Fabric with Salesforce Buddy
 
-## Getting Started
+We built a secure, AI-native delivery fabric for CSX that powers both intelligent project insights and a safe onboarding copilot—helping teams move faster without exposing sensitive data.
 
-First, run the development server:
+## What this is
+
+A **hackathon-ready Next.js MVP** that presents **one unified intelligence layer** (`executeFabricQuery`) powering:
+
+- **Salesforce Buddy** — intern-safe, metadata + SOP-grounded guidance on a Salesforce-style Case screen.
+- **Project Intelligence Copilot** — delivery signals, risks, duplication, and reuse for team leads, architects, and managers.
+
+Governance is **visible**: masking badges, role-filter notices, corpus tiers, and a stepwise **reasoning trace** on every response.
+
+## Quick start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Health check:** `GET /api/health`
+- **Fabric (brain):** `POST /api/fabric` with JSON body (see [ARCHITECTURE.md](./ARCHITECTURE.md))
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Optional: live LLM
 
-## Learn More
+By default answers use a **deterministic simulator** (reliable for demos). To call OpenAI:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+set OPENAI_API_KEY=sk-...
+set OPENAI_MODEL=gpt-4o-mini
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If the call fails or the key is absent, the app **falls back** to the simulator through the same pipeline (policy → retrieval → masking → prompt → answer).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 3-minute orientation
 
-## Deploy on Vercel
+1. **Home** — impact metrics, governance story, deep links to the three demo scenes.
+2. **Case (Buddy)** — sandbox Case UI + side panel. Try **Explain this page** and “What should I do before escalating?”.
+3. **Project Copilot** — dashboard + chat. Ask **What are current risks?**
+4. **Cross-project** — pattern library + “Have we solved this before?”
+5. **Knowledge capture** — paste notes; see simulated capture output feeding the fabric.
+6. **Governance** — allowlists, masking rules, audit samples.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Use the header **role switcher** (Intern / Team lead / Architect / Manager) and **Buddy / Copilot** toggles to show **the same brain, different outputs**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project layout
+
+- `lib/intelligence/` — modular fabric: policy, retrieval (RAG simulation), masking, prompt compose, insights, traces.
+- `data/*.json` — realistic mock corpora (cases, metadata, SOPs, signals, patterns, governance).
+- `app/` — routes + `app/api/fabric` unified API.
+- Docs: [ARCHITECTURE.md](./ARCHITECTURE.md), [DEMO_SCRIPT.md](./DEMO_SCRIPT.md), [SAMPLE_DATA.md](./SAMPLE_DATA.md), [JUDGING_PITCH.md](./JUDGING_PITCH.md), [SECURITY_MODEL.md](./SECURITY_MODEL.md).
+
+## Scripts
+
+| Command        | Description        |
+| -------------- | ------------------ |
+| `npm run dev`  | Development server |
+| `npm run build`| Production build   |
+| `npm run start`| Production server  |
+| `npm run lint` | ESLint             |
+
+## License
+
+Demo / hackathon submission — adjust as needed for your organization.

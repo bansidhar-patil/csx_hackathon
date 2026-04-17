@@ -1,0 +1,75 @@
+{
+  "objects": [
+    {
+      "apiName": "Case",
+      "label": "Case",
+      "description": "Customer issues and delivery work tracked for CSX engagements. Used for triage, escalation, and resolution evidence.",
+      "fields": [
+        {
+          "apiName": "Subject",
+          "label": "Subject",
+          "type": "Text",
+          "helpText": "Short summary of the issue. Should name the system and symptom (e.g., 'SAP IDoc timeout — Order 88xxx').",
+          "sensitive": false,
+          "internVisible": true
+        },
+        {
+          "apiName": "Status",
+          "label": "Status",
+          "type": "Picklist",
+          "helpText": "Lifecycle state. Do not skip New → Working without documenting the first troubleshooting step per SOP-CS-014.",
+          "sensitive": false,
+          "internVisible": true
+        },
+        {
+          "apiName": "Priority",
+          "label": "Priority",
+          "type": "Picklist",
+          "helpText": "Business urgency. High/Critical requires duty manager notification within 15 minutes.",
+          "sensitive": false,
+          "internVisible": true
+        },
+        {
+          "apiName": "AccountId",
+          "label": "Account",
+          "type": "Lookup",
+          "helpText": "Customer account. Contains commercial relationship context—treat as restricted in production.",
+          "sensitive": true,
+          "internVisible": false
+        },
+        {
+          "apiName": "ContactEmail",
+          "label": "Contact Email",
+          "type": "Email",
+          "helpText": "Primary stakeholder email. PII—mask in intern sandbox views.",
+          "sensitive": true,
+          "internVisible": false
+        },
+        {
+          "apiName": "ContactPhone",
+          "label": "Contact Phone",
+          "type": "Phone",
+          "helpText": "Direct line for escalation callbacks. PII.",
+          "sensitive": true,
+          "internVisible": false
+        },
+        {
+          "apiName": "Description",
+          "label": "Description",
+          "type": "Long Text Area",
+          "helpText": "Detailed narrative. May contain order numbers, employee IDs, or system logs—never paste production secrets.",
+          "sensitive": true,
+          "internVisible": true
+        },
+        {
+          "apiName": "Integration_System__c",
+          "label": "Integration System",
+          "type": "Text",
+          "helpText": "Upstream/downstream system involved (SAP, TMS, etc.).",
+          "sensitive": false,
+          "internVisible": true
+        }
+      ]
+    }
+  ]
+}

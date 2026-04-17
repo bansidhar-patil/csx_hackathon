@@ -1,0 +1,24 @@
+{
+  "meetings": [
+    {
+      "id": "mtg-2026-04-14-daily",
+      "projectId": "proj-csx-nova",
+      "title": "Nova Daily — Sync latency",
+      "transcript": "Facilitator: We are seeing batch stalls when TMS throttles. Jordan: propose exponential backoff in Mule. Sam: need architecture review before prod. Morgan: customer wants ETA by Friday. Decision: spike backoff + circuit breaker; owners Jordan/Sam; deadline Apr 18.",
+      "decisions": [
+        "Prototype exponential backoff for TMS rate limits (owners: Jordan, Sam)",
+        "Add circuit breaker alarm to Copilot risk signals dashboard"
+      ]
+    },
+    {
+      "id": "mtg-2026-04-10-kt",
+      "projectId": "proj-csx-nova",
+      "title": "KT Session — Intern onboarding",
+      "transcript": "Walkthrough of Case object, SOP-CS-014 triage, sandbox hygiene. Emphasized: never copy production PII into training docs; use masked samples only.",
+      "decisions": [
+        "Publish masked exemplar cases for Buddy training corpus",
+        "Interns restricted to safe metadata + SOP retrieval tier"
+      ]
+    }
+  ]
+}

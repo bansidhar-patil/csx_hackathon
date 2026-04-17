@@ -1,0 +1,10 @@
+{
+  "summaries": [
+    {
+      "id": "brd-nova-otc",
+      "projectId": "proj-csx-nova",
+      "title": "BRD Summary — Order-to-Cash Salesforce Core",
+      "body": "Nova replaces legacy case intake with Salesforce Case object tied to SAP order events via MuleSoft. Non-functional requirements: sub-15 min sync latency P95, PII segregation in Service Cloud, audit trail on status transitions. Open decisions: TMS rate limit backoff strategy; ownership of CustomRef__c stewardship."
+    }
+  ]
+}

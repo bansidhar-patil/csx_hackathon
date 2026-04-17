@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "id": "case-demo-001",
+      "caseNumber": "00045128",
+      "subject": "SAP → Salesforce order sync delay (batch stalled)",
+      "status": "Working",
+      "priority": "High",
+      "accountName": "Acme Freight Partners LLC",
+      "contactEmail": "ops.director@acmefreight.example",
+      "contactPhone": "+1-404-555-0199",
+      "description": "Customer reports order 8845123 stuck in PendingSync for 6+ hours. IDoc ORDERS05 shows ACK timeout. Suspect TMS rate limit. Logs attached in secure share (do not paste tokens).",
+      "ownerName": "Jordan Lee",
+      "projectId": "proj-csx-nova",
+      "integrationSystem": "SAP ECC / MuleSoft",
+      "lastModified": "2026-04-16T14:22:00Z"
+    },
+    {
+      "id": "case-demo-002",
+      "caseNumber": "00045131",
+      "subject": "Field mapping mismatch on Shipment__c.CustomRef__c",
+      "status": "New",
+      "priority": "Medium",
+      "accountName": "HarborLine Logistics",
+      "contactEmail": "integrations@harborline.example",
+      "contactPhone": "+1-212-555-0144",
+      "description": "BRD v1.3 maps CustomRef__c to TMS leg id; runtime payload sends null. Need data steward validation.",
+      "ownerName": "Alex Rivera",
+      "projectId": "proj-csx-nova",
+      "integrationSystem": "TMS Cloud",
+      "lastModified": "2026-04-15T09:10:00Z"
+    },
+    {
+      "id": "case-demo-003",
+      "caseNumber": "00045140",
+      "subject": "Sandbox refresh blocked — dependency on Nova schema package",
+      "status": "Escalated",
+      "priority": "Critical",
+      "accountName": "CSX Internal",
+      "contactEmail": "platform@sandbox.csx.demo",
+      "contactPhone": "+1-904-555-0100",
+      "description": "Full copy sandbox blocked; package Nova-Core 2.8 not promoted. Impacts UAT for cutover weekend.",
+      "ownerName": "Sam Patel",
+      "projectId": "proj-csx-nova",
+      "integrationSystem": "Salesforce Platform",
+      "lastModified": "2026-04-16T18:05:00Z"
+    }
+  ]
+}

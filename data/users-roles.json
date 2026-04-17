@@ -1,0 +1,32 @@
+{
+  "users": [
+    {
+      "id": "u-intern",
+      "name": "Alex Rivera",
+      "email": "arivera@csx.demo",
+      "role": "intern",
+      "permissions": ["onboarding.read", "metadata.safe", "sop.read"]
+    },
+    {
+      "id": "u-lead",
+      "name": "Jordan Lee",
+      "email": "jlee@csx.demo",
+      "role": "team_lead",
+      "permissions": ["project.read", "signals.read", "patterns.read", "risk.read"]
+    },
+    {
+      "id": "u-arch",
+      "name": "Sam Patel",
+      "email": "spatel@csx.demo",
+      "role": "architect",
+      "permissions": ["project.read", "signals.read", "patterns.read", "assets.read", "integration.read"]
+    },
+    {
+      "id": "u-mgr",
+      "name": "Morgan Chen",
+      "email": "mchen@csx.demo",
+      "role": "manager",
+      "permissions": ["project.read", "signals.read", "patterns.read", "portfolio.read"]
+    }
+  ]
+}

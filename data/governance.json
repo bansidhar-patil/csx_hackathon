@@ -1,0 +1,39 @@
+{
+  "environment": "CSX_SANDBOX",
+  "sandboxFirst": true,
+  "internFieldAllowlist": [
+    "Subject",
+    "Status",
+    "Priority",
+    "Description",
+    "Integration_System__c",
+    "caseNumber"
+  ],
+  "maskedPatterns": [
+    { "name": "email", "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "replacement": "[EMAIL_REDACTED]" },
+    { "name": "phone", "regex": "\\+?\\d[\\d\\s.-]{8,}\\d", "replacement": "[PHONE_REDACTED]" },
+    { "name": "orderId", "regex": "\\border\\s+\\d{6,}\\b", "replacement": "order [ORDER_ID_MASKED]" }
+  ],
+  "roleCorpus": {
+    "intern": ["metadata", "sop", "kt", "sanitized_knowledge", "governance"],
+    "team_lead": ["metadata", "sop", "kt", "brd", "meeting", "decision_log", "pattern", "project_signal", "reusable_asset", "case_snapshot"],
+    "architect": ["metadata", "sop", "kt", "brd", "meeting", "decision_log", "pattern", "project_signal", "reusable_asset", "case_snapshot"],
+    "manager": ["metadata", "sop", "kt", "brd", "meeting", "decision_log", "pattern", "project_signal", "reusable_asset", "case_snapshot"]
+  },
+  "auditSamples": [
+    {
+      "id": "aud-1",
+      "time": "2026-04-16T15:02:00Z",
+      "actor": "Buddy/Intern",
+      "action": "query",
+      "result": "Fields masked: ContactEmail, ContactPhone, AccountName; corpus tier=safe_onboarding"
+    },
+    {
+      "id": "aud-2",
+      "time": "2026-04-16T15:08:00Z",
+      "actor": "Copilot/TeamLead",
+      "action": "risk_review",
+      "result": "Signals retrieved: project-signals.json; no PII fields in response bundle"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "notes": [
+    {
+      "id": "kt-nova-week1",
+      "projectId": "proj-csx-nova",
+      "title": "Nova Week-1 KT — Systems map",
+      "body": "Key objects: Case, Shipment__c, Integration_Event__c. SAP publishes IDocs to topic otc.orders.v2; Mule transforms to Canonical Order JSON; Salesforce ingests via Platform Events. Common confusion: PendingSync vs Error — PendingSync is retryable, Error needs human triage. Escalation path: Team Lead → Architect → Customer success for exec comms."
+    },
+    {
+      "id": "kt-glossary",
+      "projectId": "proj-csx-nova",
+      "title": "Glossary — Nova",
+      "body": "IDoc: SAP intermediate document. Canonical Order: normalized payload. PendingSync: integration state awaiting retry. CustomRef__c: customer-specific reference used for TMS leg correlation."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "patterns": [
+    {
+      "id": "pat-polaris-throttle",
+      "name": "Polaris — TMS throttle backoff",
+      "problem": "Upstream API 429 bursts during peak loads",
+      "resolution": "Exponential backoff + jitter; circuit breaker with DLQ; customer comms template",
+      "confidence": 0.86,
+      "relatedProjects": ["proj-csx-polaris", "proj-csx-nova"],
+      "abstractLesson": "For SaaS TMS integrations, combine backoff with a short-circuit path and explicit customer-facing ETA messaging.",
+      "customerAgnosticSummary": "Similar integrations often fail open into retry loops; cap retries and surface operator-visible stall reasons."
+    },
+    {
+      "id": "pat-aurora-idem",
+      "name": "Aurora (historical) — Idempotent order ingest",
+      "problem": "Duplicate order rows on event replay",
+      "resolution": "Idempotency keys on canonical payload; Salesforce external id upsert",
+      "confidence": 0.79,
+      "relatedProjects": ["proj-csx-nova"],
+      "abstractLesson": "Always key inbound events with a stable business identifier and store last-seen cursors.",
+      "customerAgnosticSummary": "Replay safety is a cross-project pattern: external IDs and dedupe tables reduce duplicate work."
+    },
+    {
+      "id": "pat-schema-steward",
+      "name": "Cross-CSX — Schema dispute playbook",
+      "problem": "Conflicting field ownership during parallel workstreams",
+      "resolution": "Freeze window + single steward RACI; temporary feature flags for mapping experiments",
+      "confidence": 0.74,
+      "relatedProjects": ["proj-csx-nova"],
+      "abstractLesson": "Duplicated analysis is a delivery risk; consolidate artifacts early and tag a decision owner.",
+      "customerAgnosticSummary": "When two teams analyze the same mapping, merge into one governed artifact to avoid rework."
+    }
+  ]
+}

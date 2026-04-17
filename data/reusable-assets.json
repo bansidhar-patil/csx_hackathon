@@ -1,0 +1,25 @@
+{
+  "assets": [
+    {
+      "id": "asset-mule-circuit",
+      "name": "MuleSoft Circuit Breaker Template (v3)",
+      "type": "integration",
+      "description": "Drop-in error handler with retry/backoff and dead-letter queue routing.",
+      "projectsUsed": ["proj-csx-polaris", "proj-csx-nova"]
+    },
+    {
+      "id": "asset-sf-event-ingest",
+      "name": "Platform Event Ingest — Canonical Order",
+      "type": "salesforce",
+      "description": "Apex trigger + handler for order events with idempotency keys.",
+      "projectsUsed": ["proj-csx-nova"]
+    },
+    {
+      "id": "asset-runbook-idoc",
+      "name": "Runbook — SAP IDoc timeout triage",
+      "type": "runbook",
+      "description": "Stepwise checks for ORDERS05 timeouts, correlation id capture, escalation triggers.",
+      "projectsUsed": ["proj-csx-nova", "proj-csx-polaris"]
+    }
+  ]
+}

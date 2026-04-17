@@ -1,0 +1,22 @@
+{
+  "documents": [
+    {
+      "id": "sop-escalation",
+      "title": "SOP-CS-009 — Case Escalation Criteria",
+      "tags": ["escalation", "case", "priority"],
+      "body": "Before escalating a Case: (1) Confirm Status is Working and document at least one troubleshooting step in Description or related notes. (2) Verify Priority matches business impact per matrix in appendix A. (3) For integration errors, capture correlation id / IDoc number (sanitized) and attach runbook step attempted. (4) Escalate to Team Lead if SLA risk within 4 hours, customer executive engaged, or data corruption suspected. (5) Escalate to Architect if cross-system contract change, schema mismatch across envs, or unknown failure pattern. Never paste API keys or production credentials."
+    },
+    {
+      "id": "sop-case-triage",
+      "title": "SOP-CS-014 — Case Triage & First Response",
+      "tags": ["triage", "case", "intern"],
+      "body": "On New cases: acknowledge within 30 minutes in sandbox, set Status to Working, and summarize customer impact in one sentence. Classify as Data, Integration, Config, or Access. If Integration, open the Integration Runbook checklist and verify environment (Sandbox vs UAT). Interns must not modify Account or Contact PII fields; route those edits to lead."
+    },
+    {
+      "id": "sop-field-help",
+      "title": "SOP-CS-022 — Safe Field Updates",
+      "tags": ["metadata", "fields"],
+      "body": "Only update fields listed in the sprint allowlist for your role. Sensitive fields (Account, email, phone, tax ids) require break-glass workflow. Use masked examples in training materials. When unsure, use Salesforce Buddy 'Explain this page' and follow linked SOP references."
+    }
+  ]
+}

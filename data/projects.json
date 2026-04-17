@@ -1,0 +1,20 @@
+{
+  "projects": [
+    {
+      "id": "proj-csx-nova",
+      "name": "CSX Nova — Order-to-Cash Modernization",
+      "code": "NOVA",
+      "phase": "Construction",
+      "health": "yellow",
+      "lead": "Jordan Lee"
+    },
+    {
+      "id": "proj-csx-polaris",
+      "name": "CSX Polaris — TMS Interop Hardening",
+      "code": "POLARIS",
+      "phase": "Hypercare",
+      "health": "green",
+      "lead": "Morgan Chen"
+    }
+  ]
+}
